@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gabriel Oyibo | Visa & University Guidance</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --card: #ffffff;
+      --line: #e2e8f0;
+      --dark: #0f172a;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --soft: #eff6ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+    }
+
+    .brand h1 {
+      font-size: 1.1rem;
+    }
+
+    .brand p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: bold;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-secondary {
+      background: white;
+      border: 1px solid var(--line);
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 70px 0 50px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .tag {
+      display: inline-block;
+      background: white;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .hero h2 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+      max-width: 620px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .mini-card,
+    .service-card,
+    .faq-item,
+    .info-card,
+    .about-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    .mini-card h3,
+    .info-card h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .mini-card p,
+    .info-card p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .featured-card {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: white;
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
+    }
+
+    .featured-card p.small {
+      color: #cbd5e1;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .featured-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .featured-card .price {
+      font-size: 2.6rem;
+      font-weight: bold;
+      margin: 18px 0;
+    }
+
+    .featured-list {
+      list-style: none;
+      margin-top: 16px;
+    }
+
+    .featured-list li {
+      margin-bottom: 12px;
+      color: #e2e8f0;
+    }
+
+    section {
+      padding: 30px 0 70px;
+    }
+
+    .section-head {
+      max-width: 700px;
+      margin-bottom: 26px;
+    }
+
+    .section-head p.kicker {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+    }
+
+    .services-grid,
+    .faq-grid,
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .service-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .service-card .price {
+      font-size: 2.2rem;
+      font-weight: bold;
+      margin-bottom: 16px;
+    }
+
+    .service-card ul {
+      padding-left: 20px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .service-card li {
+      margin-bottom: 8px;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .about-card h3 {
+      margin-bottom: 10px;
+    }
+
+    .about-card p,
+    .about-card li {
+      color: var(--muted);
+    }
+
+    .about-card ul {
+      padding-left: 20px;
+    }
+
+    .cta {
+      background: var(--dark);
+      color: white;
+      border-radius: 28px;
+      padding: 36px;
+    }
+
+    .cta-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .cta p {
+      color: #cbd5e1;
+      max-width: 650px;
+      margin-top: 10px;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-light {
+      background: white;
+      color: var(--dark);
+    }
+
+    .btn-outline-light {
+      border: 1px solid rgba(255,255,255,0.2);
+      color: white;
+      background: rgba(255,255,255,0.08);
+    }
+
+    footer {
+      padding: 28px 0 50px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .services-grid,
+      .faq-grid,
+      .info-grid,
+      .about,
+      .cta-grid,
+      .mini-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <h1>Gabriel Oyibo</h1>
+        <p>Visa & University Guidance</p>
+      </div>
+      <a class="btn btn-primary" href="#services">View Services</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="tag">Helping international students study in Hungary and Europe</span>
+          <h2>Clear visa and university guidance that helps students move forward with confidence.</h2>
+          <p>
+            Get practical help with university applications, visa preparation, and relocation questions. Start with a consultation or choose full guidance support.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Book Consultation</a>
+            <a class="btn btn-secondary" href="#faq">See FAQ</a>
+          </div>
+          <div class="mini-grid">
+            <div class="mini-card">
+              <h3>Online support</h3>
+              <p>Simple remote sessions from anywhere.</p>
+            </div>
+            <div class="mini-card">
+              <h3>Student-focused</h3>
+              <p>Built for international applicants.</p>
+            </div>
+            <div class="mini-card">
+              <h3>Simple process</h3>
+              <p>Pay, book, and get guidance fast.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="featured-card">
+          <p class="small">Start here</p>
+          <h3>30-Minute Visa Consultation</h3>
+          <p>A focused session to answer your questions and show you the right next steps.</p>
+          <div class="price">€30</div>
+          <a class="btn btn-light" href="#contact">Choose Service</a>
+          <ul class="featured-list">
+            <li>✓ Understand visa requirements</li>
+            <li>✓ Get a document checklist</li>
+            <li>✓ Ask questions about your own case</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Services</p>
+          <h2>Choose the support level that fits you</h2>
+          <p>Start with a consultation or get full step-by-step help with applications and visa preparation.</p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <h3>30-Minute Visa Consultation</h3>
+            <div class="price">€30</div>
+            <ul>
+              <li>Visa requirements explained clearly</li>
+              <li>Document checklist and next steps</li>
+              <li>Live Q&A tailored to your case</li>
+              <li>Online meeting format</li>
+            </ul>
+            <a class="btn btn-primary" href="https://buy.stripe.com/bJe6oHfzV7mW6tnf67fYY0b">Pay for Consultation</a>
+          </div>
+
+          <div class="service-card">
+            <h3>University Application + Visa Guidance</h3>
+            <div class="price">€300</div>
+            <ul>
+              <li>University selection guidance</li>
+              <li>Application support</li>
+              <li>Document preparation help</li>
+              <li>Visa preparation guidance</li>
+            </ul>
+            <a class="btn btn-primary" href="https://buy.stripe.com/28EfZhdrN0YycRL1fhfYY0f">Pay for Full Support</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">About</p>
+          <h2>Why students trust this support</h2>
+        </div>
+        <div class="about">
+          <div class="about-card">
+            <h3>About Gabriel</h3>
+            <p>
+              I help international students understand university applications, visa preparation, and the practical steps involved in studying in Hungary and Europe.
+            </p>
+          </div>
+          <div class="about-card">
+            <h3>What you can expect</h3>
+            <ul>
+              <li>Clear next steps after each session</li>
+              <li>Practical support focused on real student needs</li>
+              <li>Educational guidance, not legal representation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">FAQ</p>
+          <h2>Questions students usually ask before booking</h2>
+        </div>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3>Is this legal advice?</h3>
+            <p>No. This is educational guidance and practical support based on study-abroad and visa application experience.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How do consultations happen?</h3>
+            <p>Consultations are delivered online after payment and scheduling.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Do you guarantee visa approval?</h3>
+            <p>No one can guarantee visa approval. The goal is to help students prepare correctly and avoid common mistakes.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What happens after payment?</h3>
+            <p>You receive the next steps and a booking link for your session or support package.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="cta">
+          <div class="cta-grid">
+            <div>
+              <h2>Ready to take the next step?</h2>
+              <p>
+                Replace the buttons below with your real Stripe payment links and Telegram links. After payment, you can send a booking link or ask the student to message you directly.
+              </p>
+            </div>
+            <div class="cta-actions">
+              <a class="btn btn-light" href="https://buy.stripe.com/bJe6oHfzV7mW6tnf67fYY0b">€30 Consultation</a>
+              <a class="btn btn-outline-light" href="https://buy.stripe.com/28EfZhdrN0YycRL1fhfYY0f">€300 Full Guidance</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Gabriel Oyibo. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
